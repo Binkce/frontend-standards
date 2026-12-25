@@ -1,0 +1,15 @@
+{
+  "name": "@binkce/frontend-standards",
+  "version": "1.0.0",
+  "description": "Conventions and skills for React and TypeScript projects",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Binkce/frontend-standards.git"
+  },
+  "files": [
+    "docs",
+    "skills"
+  ]
+}
