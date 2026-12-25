@@ -46,7 +46,7 @@ An odd pixel size therefore has no clean `rem` form and must move to a neighbour
 
 ## 5. Responsive design
 
-A component adapts in three ways, in this order. First its sizes slide between a minimum and a maximum. Once a minimum is reached, the layout is reorganised instead of shrinking further. And on a touch screen, targets and fields grow, whatever the width.
+A component adapts in three ways, in this order. First its sizes slide between a minimum and a maximum. Once a minimum is reached, the layout is reorganised instead of shrinking further. And on a touch screen, the area that answers a finger grows, whatever the width, while a control keeps the size it is drawn at.
 
 ### 5.1. Fluid tokens
 
@@ -88,15 +88,23 @@ CSS custom properties cannot be used inside a media or container query, so the v
 
 ### 5.4. Touch
 
-`@media (pointer: coarse)` in the root stylesheet raises what a finger needs, whatever the width. A desktop with a mouse keeps its density:
+`@media (pointer: coarse)` in the root stylesheet raises what a finger needs, whatever the width:
 
 | Token               | Role                                     | Fine pointer       | Touch   |
 |:--------------------|:-----------------------------------------|:-------------------|:--------|
-| `--height-control`  | Height of a button or a field            | 2.5rem             | 2.75rem |
 | `--size-target`     | Smallest side of anything that is tapped | 1.5rem             | 2.75rem |
 | `--font-size-input` | Text typed in a field                    | the interface size | 1rem    |
 
-Every control is at least `--size-target` in both directions. One that must look smaller (a link in a breadcrumb, a title-style trigger, an icon) takes a shared class, such as `.touch-target`, which extends its hit area with a pseudo-element without changing how it looks. Text fields use `--font-size-input`: under 16px, iOS zooms the page when a field gets focus.
+**A control has one drawn size, on every screen.** The height of a button, a segmented control, a dropdown trigger or a field (`--height-control-*`) never depends on the pointer: an interface that swells on a tablet loses its density and its alignments.
+
+What grows is the hit area. A control drawn smaller than `--size-target` takes a shared class, such as `.touch-target`, which extends its area with a pseudo-element without changing how it looks. Four cases differ:
+
+* **Narrow controls side by side**, such as the options of a segmented control, extend in height only: in width, the area of one would cover its neighbour.
+* **A control in a dense cell**, such as the add button of a calendar day, keeps its drawn size as its area when a larger one would cover what is next to it, and never goes under 24px.
+* **The rows of a list and the days of a calendar** take `--size-target` as their height, since they touch each other and leave no room around them.
+* **A text field** keeps its drawn size as its area: an `<input>` holds no pseudo-element, and its label already gives it the focus.
+
+Text fields use `--font-size-input`: under 16px, iOS zooms the page when a field gets focus.
 
 Hover is an extra, never the only way. What appears on hover is hidden inside `@media (hover: hover) and (pointer: fine)` only, and shows on focus too; everywhere else it is visible at rest. Neither the width nor the user agent says whether a screen is touched.
 

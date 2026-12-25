@@ -33,7 +33,7 @@ Install a version of the repository. The version is pinned: the conventions of a
 moves to another one.
 
 ```bash
-npm install --save-dev "git+https://github.com/Binkce/frontend-standards.git#v1.0.0"
+npm install --save-dev "git+https://github.com/Binkce/frontend-standards.git#v1.1.0"
 ```
 
 Then name the documents in the `AGENTS.md` or `CLAUDE.md` of the project, for example:
