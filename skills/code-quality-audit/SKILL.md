@@ -47,6 +47,8 @@ When these documents are not installed, audit against the conventions the projec
   - Implemented features that are still marked as planned in the documentation.
   - Requirements or decisions that have become obsolete.
 
+  For the Binkce applications, the product documentation is the `binkce-docs` repository: the requirements are in `product/requirements/`, the decision log is `product/decision-log.md`.
+
   The documentation must evolve alongside the applications and maintain a comprehensive, reliable, and up-to-date inventory of their features. Every addition, modification, or removal of a feature must be accompanied by an update to the relevant documentation, while preserving the decision history.
 
   For each discrepancy identified, determine whether the correction should apply to the code, the documentation, or both. Do not automatically assume that the documentation is correct or that the existing implementation is valid. When the expected behaviour is unclear, submit the issue for approval before making any changes.

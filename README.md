@@ -33,7 +33,7 @@ Install a version of the repository. The version is pinned: the conventions of a
 moves to another one.
 
 ```bash
-npm install --save-dev "git+https://github.com/Binkce/frontend-standards.git#v1.1.0"
+npm install --save-dev "git+https://github.com/Binkce/frontend-standards.git#v1.1.1"
 ```
 
 Then name the documents in the `AGENTS.md` or `CLAUDE.md` of the project, for example:
@@ -54,7 +54,7 @@ A folder limits the audit: `/code-quality-audit apps/website`.
 
 ## Changing a convention
 
-Change the document, raise `version` in `package.json`, and tag the commit with it (`v1.1.0`). Each project then
+Change the document, raise `version` in `package.json`, and tag the commit with it (`v1.1.1`). Each project then
 installs the new version when it is ready to follow it.
 
 ## Licence
